@@ -15,6 +15,7 @@ npm run dev
 - `src/data/catalog.json`: productos y descripciones.
 - `src/data/deliveryLocations.js`: provincias y distritos disponibles en el modal.
 - `src/assets/products`: fotografías WebP de catálogo en formato 1200 × 675.
+- `src/assets/images/tienda-fisica-hero.webp`: fotografía optimizada de la tienda física usada en el Hero.
 - `src/data/productImages.js`: registro de imágenes optimizadas por Vite.
 - `src/styles/theme.css`: paleta azul jean, naranja y blanco humo.
 - `src/styles/components.css`: diseño flat y botones aero.

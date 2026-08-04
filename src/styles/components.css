@@ -50,19 +50,10 @@
   .hero-highlights { @apply mt-12 flex flex-wrap gap-3 p-0; }
   .hero-highlights li { @apply list-none border-l-4 border-orange-500 bg-denim-50 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-denim-800; }
 
-  .textile-hero-art { @apply relative z-10 mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden border-8 border-white bg-denim-700; }
-  .denim-panel { @apply absolute inset-0 overflow-hidden bg-denim-700; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .025) 0 2px, transparent 2px 7px); }
-  .seam { @apply absolute block h-[150%] w-1 rotate-[20deg] bg-orange-300; box-shadow: 6px 0 0 rgb(255 177 95 / .3); }
-  .seam-one { @apply -left-4 -top-12; }
-  .seam-two { @apply right-16 -top-16; }
-  .hero-zipper { @apply absolute left-[24%] top-0 flex h-full w-20 items-center justify-center gap-2 bg-denim-900/40; }
-  .hero-zipper i { @apply h-full w-3 not-italic; background: repeating-linear-gradient(to bottom, #e7ebef 0 8px, #7da5c4 8px 12px); }
-  .hero-zipper b { @apply absolute top-[38%] z-10 block h-20 w-12 border-8 border-smoke-deep bg-orange-500; clip-path: polygon(50% 0, 100% 25%, 80% 100%, 20% 100%, 0 25%); }
-  .hero-spool { @apply absolute bottom-10 right-8 flex h-52 w-36 flex-col items-center drop-shadow-[10px_12px_0_rgba(12,40,68,.35)] sm:right-14; }
-  .hero-spool > span { @apply h-7 w-full bg-smoke-deep; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
-  .hero-spool > span:last-child { @apply rotate-180; }
-  .hero-spool strong { @apply grid w-28 flex-1 place-items-center bg-orange-500 font-display text-4xl text-white; background-image: repeating-linear-gradient(0deg, transparent 0 5px, rgb(184 71 8 / .28) 5px 7px); }
-  .orange-tag { @apply absolute right-0 top-8 bg-orange-500 px-5 py-3 font-display text-lg font-extrabold leading-none tracking-wider text-white; }
+  .textile-hero-art { @apply relative z-10 mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden border-8 border-white bg-denim-700 shadow-[14px_14px_0_#f47a20]; }
+  .hero-store-photo img { @apply h-full w-full object-cover; object-position: center; }
+  .hero-store-photo::after { content: ""; @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-denim-900/35 via-transparent to-denim-900/5; }
+  .orange-tag { @apply absolute bottom-0 left-0 z-10 bg-orange-500 px-5 py-3 font-display text-sm font-extrabold uppercase leading-tight tracking-wider text-white sm:text-base; }
 
   .catalog-section { @apply bg-white; }
   .catalog-heading { @apply grid gap-6 border-l-8 border-orange-500 pl-5 lg:grid-cols-[1fr_.75fr] lg:items-end; }
@@ -147,7 +138,7 @@
   .display-title { font-size: clamp(3rem, 16vw, 4.5rem); }
   .header-inner { min-height: 4.5rem; }
   .brand-copy strong { max-width: 10rem; }
-  .textile-hero-art { aspect-ratio: 1 / 1; }
+  .textile-hero-art { box-shadow: 8px 8px 0 #f47a20; }
 }
 
 @media (prefers-reduced-motion: reduce) {

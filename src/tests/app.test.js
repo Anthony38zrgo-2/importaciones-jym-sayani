@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import App from "@/App.vue";
 import CatalogSection from "@/components/sections/CatalogSection.vue";
+import HeroSection from "@/components/sections/HeroSection.vue";
 import FloatingContact from "@/components/ui/FloatingContact.vue";
 import OrderModal from "@/components/ui/OrderModal.vue";
 import { buildOrderMessage } from "@/composables/useWhatsApp";
@@ -26,6 +27,14 @@ describe("Importaciones J&M Sayani", () => {
     expect(wrapper.findAll(".product-visual img")).toHaveLength(12);
     await wrapper.find(".card-order").trigger("click");
     expect(wrapper.findComponent(OrderModal).exists()).toBe(true);
+  });
+
+  it("muestra la fotografía real de la tienda en el Hero", () => {
+    const wrapper = mount(HeroSection);
+    const image = wrapper.get(".hero-store-photo img");
+
+    expect(image.attributes("src")).toContain("tienda-fisica-hero");
+    expect(image.attributes("alt")).toContain("Interior de la tienda física");
   });
 
   it("muestra exactamente cuatro preguntas frecuentes", async () => {
