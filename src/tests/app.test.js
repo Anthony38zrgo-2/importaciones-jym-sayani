@@ -1,0 +1,50 @@
+import { mount } from "@vue/test-utils";
+import { describe, expect, it } from "vitest";
+import App from "@/App.vue";
+import CatalogSection from "@/components/sections/CatalogSection.vue";
+import FloatingContact from "@/components/ui/FloatingContact.vue";
+import OrderModal from "@/components/ui/OrderModal.vue";
+import { buildOrderMessage } from "@/composables/useWhatsApp";
+import { getUnknownSectionIds, isSectionEnabled } from "@/config/sections";
+
+describe("Importaciones J&M Sayani", () => {
+  it("renderiza únicamente las secciones configuradas", () => {
+    const wrapper = mount(App);
+
+    expect(getUnknownSectionIds()).toEqual([]);
+    expect(wrapper.find("#catalog").exists()).toBe(true);
+    expect(wrapper.find("#about").exists()).toBe(false);
+    expect(wrapper.find("#benefits").exists()).toBe(false);
+    expect(wrapper.find("#contact").exists()).toBe(false);
+    expect(isSectionEnabled("floating-contact")).toBe(true);
+  });
+
+  it("abre el modal desde una tarjeta de producto", async () => {
+    const wrapper = mount(CatalogSection, {
+      global: { stubs: { Teleport: true } },
+    });
+    await wrapper.find(".card-order").trigger("click");
+    expect(wrapper.findComponent(OrderModal).exists()).toBe(true);
+  });
+
+  it("muestra exactamente cuatro preguntas frecuentes", async () => {
+    const wrapper = mount(FloatingContact);
+    await wrapper.find(".floating-contact").trigger("click");
+    expect(wrapper.findAll(".faq-list a")).toHaveLength(4);
+  });
+
+  it("construye un mensaje de pedido con entrega", () => {
+    const message = buildOrderMessage({
+      product: { name: "Hilo 20/3", description: "Hilo resistente." },
+      quantity: 3,
+      unit: "conos",
+      province: "Lima",
+      district: "Ate",
+      address: "Av. Principal 123",
+    });
+
+    expect(message).toContain("Producto: Hilo 20/3");
+    expect(message).toContain("Cantidad: 3 conos");
+    expect(message).toContain("Distrito: Ate");
+  });
+});

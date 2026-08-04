@@ -1,0 +1,36 @@
+/**
+ * PALETA J&M SAYANI
+ * Azul jean + naranja de marca + blancos humo. Las variantes permiten crear
+ * nuevos componentes sin introducir colores aislados.
+ */
+@theme {
+  --font-sans: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+
+  --color-ink: #10243a;
+  --color-muted: #607184;
+  --color-smoke: #f5f6f7;
+  --color-smoke-deep: #e7ebef;
+  --color-white: #ffffff;
+
+  --color-denim-50: #eaf2f8;
+  --color-denim-100: #d6e5f1;
+  --color-denim-300: #7da5c4;
+  --color-denim-500: #2d6592;
+  --color-denim-700: #17456d;
+  --color-denim-800: #12365a;
+  --color-denim-900: #0c2844;
+
+  --color-orange-100: #ffe2c4;
+  --color-orange-300: #ffb15f;
+  --color-orange-500: #f47a20;
+  --color-orange-600: #dd5f0c;
+  --color-orange-700: #b84708;
+
+  /* Alias heredados de la plantilla. */
+  --color-surface: #f5f6f7;
+  --color-surface-alt: #e7ebef;
+  --color-brand: #17456d;
+  --color-brand-dark: #0c2844;
+  --color-accent: #f47a20;
+}

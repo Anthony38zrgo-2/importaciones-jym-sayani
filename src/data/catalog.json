@@ -1,0 +1,110 @@
+[
+  {
+    "id": "cierres-nacionales",
+    "name": "Cierres nacionales",
+    "category": "Cierres",
+    "description": "Cierres de fabricación nacional para prendas de jean y confección de uso frecuente. Consulta medidas, colores y acabados disponibles.",
+    "price": "Venta por mayor y menor",
+    "badge": "Producción local",
+    "visualType": "zipper"
+  },
+  {
+    "id": "cierres-importados",
+    "name": "Cierres importados",
+    "category": "Cierres",
+    "description": "Alternativas importadas para proyectos que requieren variedad de medidas, tonos y acabados en prendas de denim.",
+    "price": "Venta por mayor y menor",
+    "badge": "Importado",
+    "visualType": "zipper"
+  },
+  {
+    "id": "hilo-40-2",
+    "name": "Hilo 40/2",
+    "category": "Hilos",
+    "description": "Hilo de título 40/2 para costuras finas y uniformes en procesos de confección. Consulta colores y presentación.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "hilo-20-2",
+    "name": "Hilo 20/2",
+    "category": "Hilos",
+    "description": "Hilo de mayor presencia visual para costuras resistentes y aplicaciones textiles que requieren buen cuerpo.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "hilo-20-3",
+    "name": "Hilo 20/3",
+    "category": "Hilos",
+    "description": "Hilo de tres cabos pensado para costuras robustas, refuerzos y acabados visibles en prendas de jean.",
+    "price": "Cotización por cantidad",
+    "badge": "Alta resistencia",
+    "visualType": "thread"
+  },
+  {
+    "id": "tren-20",
+    "name": "Hilo Tren N.º 20",
+    "category": "Hilos Tren",
+    "description": "Hilo Tren número 20 para trabajos de confección que requieren una costura marcada y resistente.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "tren-30",
+    "name": "Hilo Tren N.º 30",
+    "category": "Hilos Tren",
+    "description": "Hilo Tren número 30, una opción versátil para costuras de ensamblaje y acabado en producción textil.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "tren-50",
+    "name": "Hilo Tren N.º 50",
+    "category": "Hilos Tren",
+    "description": "Hilo Tren número 50 para costuras más finas y detalles que buscan un acabado limpio y uniforme.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "colonial-20-3",
+    "name": "Hilo Colonial 20/3",
+    "category": "Hilos Colonial",
+    "description": "Hilo Colonial 20/3 de tres cabos para costuras de alta presencia y aplicaciones exigentes en denim.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "colonial-20-2",
+    "name": "Hilo Colonial 20/2",
+    "category": "Hilos Colonial",
+    "description": "Hilo Colonial 20/2 para costuras firmes, decorativas o estructurales en distintos procesos de confección.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "colonial-28-2",
+    "name": "Hilo Colonial 28/2",
+    "category": "Hilos Colonial",
+    "description": "Hilo Colonial 28/2 con equilibrio entre definición y finura para acabados textiles consistentes.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "hilos-remalle",
+    "name": "Hilos de remalle",
+    "category": "Remalle",
+    "description": "Hilos para máquinas remalladoras, ideales para asegurar bordes, unir piezas y lograr terminaciones limpias.",
+    "price": "Consulta colores y presentación",
+    "badge": "",
+    "visualType": "thread"
+  }
+]

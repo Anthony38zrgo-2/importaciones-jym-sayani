@@ -1,0 +1,150 @@
+@layer base {
+  * { @apply box-border; }
+  body { @apply bg-smoke text-ink antialiased; }
+  ::selection { @apply bg-orange-500 text-white; }
+  button, input, select, textarea { font: inherit; }
+}
+
+@layer components {
+  .page-shell { @apply min-h-screen overflow-x-hidden; }
+  .page-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .section-space { @apply py-18 sm:py-24 lg:py-28; }
+  .section-muted { @apply bg-smoke-deep; }
+  .eyebrow { @apply mb-4 text-xs font-extrabold uppercase tracking-[.22em] text-orange-600; }
+  .display-title { @apply max-w-3xl font-display text-5xl font-extrabold uppercase leading-[.9] tracking-[-.025em] sm:text-6xl lg:text-8xl; }
+  .section-title { @apply max-w-3xl font-display text-4xl font-extrabold uppercase leading-[.95] tracking-[-.015em] sm:text-6xl; }
+  .lead { @apply mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg; }
+  .section-intro { @apply mb-10 mt-5 max-w-2xl leading-7 text-muted; }
+  .split-grid { @apply grid items-center gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-18; }
+  .split-grid-reverse > :first-child { @apply lg:order-first; }
+  .button-row { @apply mt-8 flex flex-wrap gap-3; }
+  .button { @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-sm font-extrabold transition; }
+  .button-primary { @apply bg-denim-700 text-white; }
+  .button-secondary { @apply border border-denim-700 bg-white text-denim-800; }
+  .button-light { @apply mt-8 bg-white text-denim-900; }
+
+  /* Excepción aero: brillo, degradado y profundidad solo para botones. */
+  .button-aero {
+    @apply relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border border-denim-300 bg-gradient-to-b from-denim-300 via-denim-500 to-denim-700 px-5 py-2.5 text-sm font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_7px_0_#0c2844,0_11px_20px_rgba(12,40,68,.22)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-1 active:shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_0_#0c2844,0_5px_10px_rgba(12,40,68,.2)] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .button-aero::before { content: ""; @apply pointer-events-none absolute inset-x-1 top-1 h-[42%] rounded-lg bg-gradient-to-b from-white/40 to-transparent; }
+  .button-aero > * { @apply relative z-10; }
+  .button-aero-orange { @apply border-orange-300 from-orange-300 via-orange-500 to-orange-600 shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_7px_0_#b84708,0_11px_20px_rgba(184,71,8,.2)]; }
+
+  .site-header { @apply sticky top-0 z-50 border-b-4 border-orange-500 bg-smoke/95 backdrop-blur; }
+  .header-inner { @apply flex min-h-20 items-center justify-between gap-5 py-3; }
+  .brand { @apply flex min-w-0 items-center gap-3; }
+  .brand-mark { @apply grid size-12 shrink-0 place-items-center rounded-md bg-denim-800 font-display text-xl font-extrabold text-white; }
+  .brand-copy { @apply min-w-0; }
+  .brand-copy strong { @apply block truncate font-display text-xl font-extrabold uppercase leading-none text-denim-900 sm:text-2xl; }
+  .brand-copy small { @apply mt-1 hidden text-[.62rem] font-bold uppercase tracking-[.12em] text-orange-600 sm:block; }
+  .site-header nav { @apply hidden items-center gap-7 text-sm font-bold lg:flex; }
+  .site-header nav a { @apply border-b-2 border-transparent py-2 transition hover:border-orange-500 hover:text-denim-700; }
+  .header-contact { @apply min-h-10 px-4 sm:px-5; }
+
+  .hero-section { @apply relative overflow-hidden border-b border-denim-800/10 bg-smoke; }
+  .hero-section::before { content: ""; @apply absolute inset-y-0 right-0 hidden w-[44%] bg-denim-800 lg:block; }
+  .hero-copy { @apply relative z-10; }
+  .hero-copy .display-title { @apply text-denim-900; }
+  .hero-copy .display-title::after { content: ""; @apply mt-5 block h-2 w-24 bg-orange-500; }
+  .hero-highlights { @apply mt-12 flex flex-wrap gap-3 p-0; }
+  .hero-highlights li { @apply list-none border-l-4 border-orange-500 bg-denim-50 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-denim-800; }
+
+  .textile-hero-art { @apply relative z-10 mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden border-8 border-white bg-denim-700; }
+  .denim-panel { @apply absolute inset-0 overflow-hidden bg-denim-700; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .025) 0 2px, transparent 2px 7px); }
+  .seam { @apply absolute block h-[150%] w-1 rotate-[20deg] bg-orange-300; box-shadow: 6px 0 0 rgb(255 177 95 / .3); }
+  .seam-one { @apply -left-4 -top-12; }
+  .seam-two { @apply right-16 -top-16; }
+  .hero-zipper { @apply absolute left-[24%] top-0 flex h-full w-20 items-center justify-center gap-2 bg-denim-900/40; }
+  .hero-zipper i { @apply h-full w-3 not-italic; background: repeating-linear-gradient(to bottom, #e7ebef 0 8px, #7da5c4 8px 12px); }
+  .hero-zipper b { @apply absolute top-[38%] z-10 block h-20 w-12 border-8 border-smoke-deep bg-orange-500; clip-path: polygon(50% 0, 100% 25%, 80% 100%, 20% 100%, 0 25%); }
+  .hero-spool { @apply absolute bottom-10 right-8 flex h-52 w-36 flex-col items-center drop-shadow-[10px_12px_0_rgba(12,40,68,.35)] sm:right-14; }
+  .hero-spool > span { @apply h-7 w-full bg-smoke-deep; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+  .hero-spool > span:last-child { @apply rotate-180; }
+  .hero-spool strong { @apply grid w-28 flex-1 place-items-center bg-orange-500 font-display text-4xl text-white; background-image: repeating-linear-gradient(0deg, transparent 0 5px, rgb(184 71 8 / .28) 5px 7px); }
+  .orange-tag { @apply absolute right-0 top-8 bg-orange-500 px-5 py-3 font-display text-lg font-extrabold leading-none tracking-wider text-white; }
+
+  .catalog-section { @apply bg-white; }
+  .catalog-heading { @apply grid gap-6 border-l-8 border-orange-500 pl-5 lg:grid-cols-[1fr_.75fr] lg:items-end; }
+  .catalog-heading > p { @apply max-w-2xl leading-7 text-muted; }
+  .category-filters { @apply my-10 flex gap-2 overflow-x-auto pb-3; }
+  .category-filters button { @apply shrink-0 cursor-pointer rounded-md border-2 border-denim-100 bg-smoke px-4 py-2 text-xs font-extrabold text-denim-800 transition hover:border-denim-500; }
+  .category-filters button.is-active { @apply border-denim-800 bg-denim-800 text-white; }
+  .catalog-grid { @apply grid gap-5 md:grid-cols-2 xl:grid-cols-3; }
+  .catalog-card { @apply flex flex-col overflow-hidden border-2 border-smoke-deep bg-white transition hover:border-denim-300; }
+  .card-body { @apply flex flex-1 flex-col p-6; }
+  .card-meta { @apply mb-4 flex min-h-5 justify-between gap-3 text-[.68rem] font-extrabold uppercase tracking-wider text-orange-600; }
+  .card-body h3 { @apply font-display text-3xl font-extrabold uppercase leading-none text-denim-900; }
+  .card-body > p { @apply my-4 flex-1 text-sm leading-6 text-muted; }
+  .card-footer { @apply flex items-end justify-between gap-4 border-t border-smoke-deep pt-5; }
+  .card-footer > strong { @apply max-w-36 text-xs leading-5 text-denim-700; }
+  .card-order { @apply min-h-10 px-4 py-2; }
+
+  .product-visual { @apply relative grid aspect-[16/9] place-items-center overflow-hidden border-b-2 border-smoke-deep bg-denim-50; }
+  .product-visual::before { content: ""; @apply absolute inset-0 opacity-40; background-image: linear-gradient(90deg, transparent 49%, rgb(45 101 146 / .1) 50%), linear-gradient(transparent 49%, rgb(45 101 146 / .1) 50%); background-size: 24px 24px; }
+  .product-visual small { @apply absolute bottom-3 left-4 text-[.62rem] font-extrabold uppercase tracking-widest text-denim-500; }
+  .zipper-art { @apply relative flex h-full w-24 items-center justify-center gap-2 bg-denim-800; }
+  .zipper-left, .zipper-right { @apply h-full w-3; background: repeating-linear-gradient(to bottom, #f5f6f7 0 7px, #7da5c4 7px 11px); }
+  .zipper-pull { @apply absolute z-10 h-16 w-10 border-[7px] border-orange-500 bg-smoke; clip-path: polygon(50% 0, 100% 30%, 75% 100%, 25% 100%, 0 30%); }
+  .spool-art { @apply relative flex h-36 w-28 flex-col items-center; }
+  .spool-top, .spool-bottom { @apply h-6 w-full bg-denim-800; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+  .spool-bottom { @apply rotate-180; }
+  .spool-thread { @apply w-20 flex-1 bg-orange-500; background-image: repeating-linear-gradient(0deg, transparent 0 4px, rgb(184 71 8 / .32) 4px 6px); }
+
+  .site-footer { @apply border-t-8 border-orange-500 bg-denim-900 py-12 text-white; }
+  .footer-grid { @apply grid gap-8 text-sm md:grid-cols-[1fr_auto] md:items-end; }
+  .footer-grid > div:first-child { @apply relative pl-20; }
+  .footer-mark { @apply absolute left-0 top-0 grid size-14 place-items-center bg-orange-500 font-display text-xl font-extrabold; }
+  .footer-grid strong { @apply block font-display text-2xl font-extrabold uppercase; }
+  .footer-grid p { @apply mt-2 max-w-lg text-white/65; }
+  .footer-meta { @apply text-left md:text-right; }
+  .footer-meta a { @apply font-extrabold text-orange-300; }
+
+  .floating-contact { @apply fixed bottom-5 right-5 z-[70] size-15 rounded-full border-[#9cf2bb] from-[#79ef9f] via-[#25d366] to-[#159447] p-0 text-xl shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_7px_0_#0c7136,0_12px_24px_rgba(12,113,54,.3)] sm:bottom-7 sm:right-7; }
+  .floating-contact.is-open { @apply brightness-90; }
+  .whatsapp-panel { @apply fixed bottom-25 right-4 z-[69] max-h-[calc(100vh-8rem)] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto border-2 border-denim-800 bg-smoke sm:right-7; }
+  .whatsapp-panel > header { @apply relative flex items-center gap-3 bg-denim-800 p-4 pr-12 text-white; }
+  .whatsapp-mark { @apply grid size-10 shrink-0 place-items-center rounded-full bg-[#25d366] font-extrabold; }
+  .whatsapp-panel header strong { @apply block font-display text-xl uppercase; }
+  .whatsapp-panel header small { @apply block text-[.65rem] text-white/70; }
+  .whatsapp-panel header > button { @apply absolute right-3 top-3 grid size-8 cursor-pointer place-items-center border border-white/25 bg-transparent text-xl text-white; }
+  .whatsapp-body { @apply p-5; }
+  .whatsapp-body h2 { @apply font-display text-3xl font-extrabold uppercase leading-none text-denim-900; }
+  .whatsapp-body > p { @apply mt-2 text-sm text-muted; }
+  .faq-list { @apply mt-5 grid gap-2; }
+  .faq-list a { @apply flex min-h-12 items-center justify-between gap-4 border border-denim-100 bg-white px-4 py-3 text-xs font-bold text-denim-800 transition hover:border-orange-500; }
+  .faq-list i { @apply text-lg not-italic text-orange-500; }
+  .whatsapp-body form { @apply mt-4 border-t-2 border-denim-100 pt-4; }
+  .whatsapp-body form label { @apply text-xs font-extrabold uppercase tracking-wider text-denim-900; }
+  .whatsapp-body textarea { @apply mt-2 block w-full resize-none border-2 border-denim-100 bg-white p-3 text-sm outline-none focus:border-orange-500; }
+  .whatsapp-body form > div { @apply mt-3 flex items-center justify-between; }
+  .whatsapp-body form .button-aero { @apply min-h-9 px-4 py-1.5; }
+  .contact-panel-enter-active, .contact-panel-leave-active { transition: opacity .18s ease, transform .18s ease; }
+  .contact-panel-enter-from, .contact-panel-leave-to { opacity: 0; transform: translateY(12px); }
+
+  .modal-backdrop { @apply fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-denim-900/80 p-3 backdrop-blur-sm sm:p-6; }
+  .order-modal { @apply my-auto max-h-[94svh] w-full max-w-3xl overflow-y-auto border-4 border-denim-800 bg-smoke; }
+  .order-modal > header { @apply relative border-b-4 border-orange-500 bg-denim-800 p-6 pr-16 text-white sm:p-8 sm:pr-20; }
+  .order-modal header .eyebrow { @apply mb-2 text-orange-300; }
+  .order-modal h2 { @apply font-display text-4xl font-extrabold uppercase leading-none sm:text-5xl; }
+  .order-modal header p:last-child { @apply mt-3 max-w-2xl text-sm leading-6 text-white/70; }
+  .modal-close { @apply absolute right-4 top-4 grid size-10 cursor-pointer place-items-center border-2 border-white/40 bg-transparent text-2xl text-white transition hover:bg-white hover:text-denim-900; }
+  .order-modal form { @apply grid gap-5 p-6 sm:p-8; }
+  .form-grid { @apply grid gap-5 sm:grid-cols-2; }
+  .quantity-grid { @apply grid-cols-[1fr_1.2fr]; }
+  .order-modal label { @apply block text-xs font-extrabold uppercase tracking-wider text-denim-900; }
+  .order-modal input, .order-modal select { @apply mt-2 block min-h-12 w-full border-2 border-denim-100 bg-white px-3 text-sm font-medium normal-case tracking-normal outline-none transition focus:border-orange-500 disabled:bg-smoke-deep; }
+  .order-submit { @apply mt-2 w-full justify-center py-3; }
+  .form-help { @apply text-center text-xs text-muted; }
+}
+
+@media (max-width: 639px) {
+  .display-title { font-size: clamp(3rem, 16vw, 4.5rem); }
+  .header-inner { min-height: 4.5rem; }
+  .brand-copy strong { max-width: 10rem; }
+  .textile-hero-art { aspect-ratio: 1 / 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
