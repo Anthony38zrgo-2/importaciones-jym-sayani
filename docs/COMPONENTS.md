@@ -18,10 +18,11 @@
 
 ## Visuales
 
-- `ProductVisual.vue`: diferencia cierres e hilos mediante CSS, sin imágenes.
+- `ProductVisual.vue`: muestra el WebP optimizado de cada producto y conserva una ilustración CSS como respaldo.
+- `productImages.js`: importa de forma estática los archivos de `src/assets/products` para que Vite los optimice.
 - `theme.css`: contiene variantes de azul jean, naranja y blanco humo.
 - `components.css`: mantiene superficies planas y reserva el efecto aero para botones.
 
 ## Catálogo
 
-Cada objeto de `catalog.json` necesita `id`, `name`, `category`, `description`, `price`, `badge` y `visualType`. Los valores válidos de `visualType` son `zipper` y `thread`.
+Cada objeto de `catalog.json` necesita `id`, `name`, `category`, `description`, `price`, `badge` y `visualType`. Cada `id` debe tener un WebP de 1200 × 675 registrado en `productImages.js`; los valores válidos de respaldo para `visualType` son `zipper` y `thread`.

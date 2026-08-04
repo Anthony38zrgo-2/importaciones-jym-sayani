@@ -82,6 +82,9 @@
 
   .product-visual { @apply relative grid aspect-[16/9] place-items-center overflow-hidden border-b-2 border-smoke-deep bg-denim-50; }
   .product-visual::before { content: ""; @apply absolute inset-0 opacity-40; background-image: linear-gradient(90deg, transparent 49%, rgb(45 101 146 / .1) 50%), linear-gradient(transparent 49%, rgb(45 101 146 / .1) 50%); background-size: 24px 24px; }
+  .product-visual.has-image::before { @apply hidden; }
+  .product-visual img { @apply h-full w-full object-cover transition duration-500; }
+  .catalog-card:hover .product-visual img { @apply scale-[1.025]; }
   .product-visual small { @apply absolute bottom-3 left-4 text-[.62rem] font-extrabold uppercase tracking-widest text-denim-500; }
   .zipper-art { @apply relative flex h-full w-24 items-center justify-center gap-2 bg-denim-800; }
   .zipper-left, .zipper-right { @apply h-full w-3; background: repeating-linear-gradient(to bottom, #f5f6f7 0 7px, #7da5c4 7px 11px); }

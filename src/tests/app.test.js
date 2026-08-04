@@ -23,6 +23,7 @@ describe("Importaciones J&M Sayani", () => {
     const wrapper = mount(CatalogSection, {
       global: { stubs: { Teleport: true } },
     });
+    expect(wrapper.findAll(".product-visual img")).toHaveLength(12);
     await wrapper.find(".card-order").trigger("click");
     expect(wrapper.findComponent(OrderModal).exists()).toBe(true);
   });

@@ -2,6 +2,7 @@
 /** CATÁLOGO: filtra productos y abre el pedido sin duplicar datos en la vista. */
 import { computed, ref } from "vue";
 import catalog from "@/data/catalog.json";
+import { PRODUCT_IMAGES } from "@/data/productImages";
 import { siteConfig } from "@/config/site.config";
 import OrderModal from "@/components/ui/OrderModal.vue";
 import ProductVisual from "@/components/ui/ProductVisual.vue";
@@ -41,7 +42,11 @@ const filteredProducts = computed(() =>
 
       <div class="catalog-grid">
         <article v-for="item in filteredProducts" :key="item.id" class="catalog-card">
-          <ProductVisual :type="item.visualType" :label="`Representación de ${item.name}`" />
+          <ProductVisual
+            :src="PRODUCT_IMAGES[item.id]"
+            :type="item.visualType"
+            :label="`Fotografía de ${item.name}`"
+          />
           <div class="card-body">
             <div class="card-meta">
               <span>{{ item.category }}</span><span v-if="item.badge">{{ item.badge }}</span>

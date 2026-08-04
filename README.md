@@ -14,6 +14,8 @@ npm run dev
 - `src/config/site.config.js`: marca, textos, teléfono y preguntas de WhatsApp.
 - `src/data/catalog.json`: productos y descripciones.
 - `src/data/deliveryLocations.js`: provincias y distritos disponibles en el modal.
+- `src/assets/products`: fotografías WebP de catálogo en formato 1200 × 675.
+- `src/data/productImages.js`: registro de imágenes optimizadas por Vite.
 - `src/styles/theme.css`: paleta azul jean, naranja y blanco humo.
 - `src/styles/components.css`: diseño flat y botones aero.
 
