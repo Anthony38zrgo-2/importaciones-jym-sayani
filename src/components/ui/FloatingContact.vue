@@ -3,6 +3,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { siteConfig } from "@/config/site.config";
 import { createWhatsAppUrl } from "@/composables/useWhatsApp";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon.vue";
 
 const panelOpen = ref(false);
 const customMessage = ref("");
@@ -29,7 +30,9 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleEscape));
   <Transition name="contact-panel">
     <aside v-if="panelOpen" id="whatsapp-panel" class="whatsapp-panel" role="dialog" aria-modal="false" aria-labelledby="whatsapp-title">
       <header>
-        <div class="whatsapp-mark" aria-hidden="true">W</div>
+        <div class="whatsapp-mark" aria-hidden="true">
+          <WhatsAppIcon />
+        </div>
         <div><strong>{{ siteConfig.brand.name }}</strong><small>WhatsApp Business · {{ siteConfig.contact.phoneDisplay }}</small></div>
         <button type="button" aria-label="Cerrar opciones de WhatsApp" @click="closePanel">×</button>
       </header>
@@ -59,6 +62,6 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleEscape));
     :aria-label="panelOpen ? 'Cerrar opciones de WhatsApp' : 'Abrir opciones de WhatsApp'"
     @click="panelOpen = !panelOpen"
   >
-    <span aria-hidden="true">W</span>
+    <span aria-hidden="true"><WhatsAppIcon /></span>
   </button>
 </template>

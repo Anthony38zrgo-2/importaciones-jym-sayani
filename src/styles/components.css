@@ -101,10 +101,12 @@
   .footer-meta a { @apply font-extrabold text-orange-300; }
 
   .floating-contact { @apply fixed bottom-5 right-5 z-[70] size-15 rounded-full border-[#9cf2bb] from-[#79ef9f] via-[#25d366] to-[#159447] p-0 text-xl shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_7px_0_#0c7136,0_12px_24px_rgba(12,113,54,.3)] sm:bottom-7 sm:right-7; }
+  .floating-contact > span { @apply relative z-10 grid size-8 place-items-center; }
+  .whatsapp-icon { @apply block size-full; }
   .floating-contact.is-open { @apply brightness-90; }
   .whatsapp-panel { @apply fixed bottom-25 right-4 z-[69] max-h-[calc(100vh-8rem)] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto border-2 border-denim-800 bg-smoke sm:right-7; }
   .whatsapp-panel > header { @apply relative flex items-center gap-3 bg-denim-800 p-4 pr-12 text-white; }
-  .whatsapp-mark { @apply grid size-10 shrink-0 place-items-center rounded-full bg-[#25d366] font-extrabold; }
+  .whatsapp-mark { @apply grid size-10 shrink-0 place-items-center rounded-full bg-[#25d366] p-2 text-white; }
   .whatsapp-panel header strong { @apply block font-display text-xl uppercase; }
   .whatsapp-panel header small { @apply block text-[.65rem] text-white/70; }
   .whatsapp-panel header > button { @apply absolute right-3 top-3 grid size-8 cursor-pointer place-items-center border border-white/25 bg-transparent text-xl text-white; }

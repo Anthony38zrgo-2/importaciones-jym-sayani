@@ -29,8 +29,10 @@ describe("Importaciones J&M Sayani", () => {
 
   it("muestra exactamente cuatro preguntas frecuentes", async () => {
     const wrapper = mount(FloatingContact);
+    expect(wrapper.find(".floating-contact .whatsapp-icon").exists()).toBe(true);
     await wrapper.find(".floating-contact").trigger("click");
     expect(wrapper.findAll(".faq-list a")).toHaveLength(4);
+    expect(wrapper.find(".whatsapp-mark .whatsapp-icon").exists()).toBe(true);
   });
 
   it("construye un mensaje de pedido con entrega", () => {
