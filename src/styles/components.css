@@ -3,6 +3,7 @@
   body { @apply bg-smoke text-ink antialiased; }
   ::selection { @apply bg-orange-500 text-white; }
   button, input, select, textarea { font: inherit; }
+  input::placeholder, textarea::placeholder { color: #607184; opacity: 1; }
 }
 
 @layer components {
@@ -10,7 +11,7 @@
   .page-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
   .section-space { @apply py-18 sm:py-24 lg:py-28; }
   .section-muted { @apply bg-smoke-deep; }
-  .eyebrow { @apply mb-4 text-xs font-extrabold uppercase tracking-[.22em] text-orange-600; }
+  .eyebrow { @apply mb-4 text-xs font-extrabold uppercase tracking-[.22em] text-orange-700; }
   .display-title { @apply max-w-3xl font-display text-5xl font-extrabold uppercase leading-[.9] tracking-[-.025em] sm:text-6xl lg:text-8xl; }
   .section-title { @apply max-w-3xl font-display text-4xl font-extrabold uppercase leading-[.95] tracking-[-.015em] sm:text-6xl; }
   .lead { @apply mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg; }
@@ -26,10 +27,11 @@
   /* Excepción aero: brillo, degradado y profundidad solo para botones. */
   .button-aero {
     @apply relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border border-denim-300 bg-gradient-to-b from-denim-300 via-denim-500 to-denim-700 px-5 py-2.5 text-sm font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_7px_0_#0c2844,0_11px_20px_rgba(12,40,68,.22)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-1 active:shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_0_#0c2844,0_5px_10px_rgba(12,40,68,.2)] disabled:cursor-not-allowed disabled:opacity-45;
+    color: #fff;
   }
   .button-aero::before { content: ""; @apply pointer-events-none absolute inset-x-1 top-1 h-[42%] rounded-lg bg-gradient-to-b from-white/40 to-transparent; }
   .button-aero > * { @apply relative z-10; }
-  .button-aero-orange { @apply border-orange-300 from-orange-300 via-orange-500 to-orange-600 shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_7px_0_#b84708,0_11px_20px_rgba(184,71,8,.2)]; }
+  .button-aero-orange { @apply border-orange-300 from-orange-300 via-orange-500 to-orange-600 shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_7px_0_#b84708,0_11px_20px_rgba(184,71,8,.2)]; color: #0c2844; }
 
   .site-header { @apply sticky top-0 z-50 border-b-4 border-orange-500 bg-smoke/95 backdrop-blur; }
   .header-inner { @apply flex min-h-20 items-center justify-between gap-5 py-3; }
@@ -53,18 +55,18 @@
   .textile-hero-art { @apply relative z-10 mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden border-8 border-white bg-denim-700 shadow-[14px_14px_0_#f47a20]; }
   .hero-store-photo img { @apply h-full w-full object-cover; object-position: center; }
   .hero-store-photo::after { content: ""; @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-denim-900/35 via-transparent to-denim-900/5; }
-  .orange-tag { @apply absolute bottom-0 left-0 z-10 bg-orange-500 px-5 py-3 font-display text-sm font-extrabold uppercase leading-tight tracking-wider text-white sm:text-base; }
+  .orange-tag { @apply absolute bottom-0 left-0 z-10 bg-orange-700 px-5 py-3 font-display text-sm font-extrabold uppercase leading-tight tracking-wider text-white sm:text-base; }
 
   .catalog-section { @apply bg-white; }
   .catalog-heading { @apply grid gap-6 border-l-8 border-orange-500 pl-5 lg:grid-cols-[1fr_.75fr] lg:items-end; }
   .catalog-heading > p { @apply max-w-2xl leading-7 text-muted; }
   .category-filters { @apply my-10 flex gap-2 overflow-x-auto pb-3; }
-  .category-filters button { @apply shrink-0 cursor-pointer rounded-md border-2 border-denim-100 bg-smoke px-4 py-2 text-xs font-extrabold text-denim-800 transition hover:border-denim-500; }
+  .category-filters button { @apply min-h-11 shrink-0 cursor-pointer rounded-md border-2 border-denim-100 bg-smoke px-4 py-2 text-xs font-extrabold text-denim-800 transition hover:border-denim-500; }
   .category-filters button.is-active { @apply border-denim-800 bg-denim-800 text-white; }
   .catalog-grid { @apply grid gap-5 md:grid-cols-2 xl:grid-cols-3; }
   .catalog-card { @apply flex flex-col overflow-hidden border-2 border-smoke-deep bg-white transition hover:border-denim-300; }
   .card-body { @apply flex flex-1 flex-col p-6; }
-  .card-meta { @apply mb-4 flex min-h-5 justify-between gap-3 text-[.68rem] font-extrabold uppercase tracking-wider text-orange-600; }
+  .card-meta { @apply mb-4 flex min-h-5 justify-between gap-3 text-xs font-extrabold uppercase tracking-wider text-orange-700; }
   .card-body h3 { @apply font-display text-3xl font-extrabold uppercase leading-none text-denim-900; }
   .card-body > p { @apply my-4 flex-1 text-sm leading-6 text-muted; }
   .card-footer { @apply flex items-end justify-between gap-4 border-t border-smoke-deep pt-5; }
@@ -137,7 +139,7 @@
 @media (max-width: 639px) {
   .display-title { font-size: clamp(3rem, 16vw, 4.5rem); }
   .header-inner { min-height: 4.5rem; }
-  .brand-copy strong { max-width: 10rem; }
+  .brand-copy strong { max-width: 8.5rem; overflow: visible; white-space: normal; text-overflow: clip; font-size: 1.05rem; line-height: .9; }
   .textile-hero-art { box-shadow: 8px 8px 0 #f47a20; }
 }
 
