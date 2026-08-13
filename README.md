@@ -17,6 +17,7 @@ npm run dev
 - `src/assets/products`: fotografías WebP de catálogo en formato 1200 × 675.
 - `src/assets/images/tienda-fisica-hero.webp`: fotografía optimizada de la tienda física usada en el Hero.
 - `src/data/productImages.js`: registro de imágenes optimizadas por Vite.
+- `scripts/prepare-product-image.py`: normaliza una fotografía a WebP 1200 × 675 con un punto de enfoque ajustable.
 - `src/styles/theme.css`: paleta azul jean, naranja y blanco humo.
 - `src/styles/components.css`: diseño flat y botones aero.
 
@@ -31,6 +32,16 @@ Cada tarjeta abre un modal con producto, cantidad, unidad, provincia, distrito y
 ```sh
 npm run check
 ```
+
+## Incorporar una fotografía de producto
+
+Conserva la foto original fuera de `src/assets/products`. Genera el recurso final en WebP con un nombre que coincida con el `id` del producto y regístralo en `src/data/productImages.js`:
+
+```sh
+python scripts/prepare-product-image.py --input ruta/a/original.jpg --output src/assets/products/id-del-producto.webp --focus-y 0.5
+```
+
+El comando recorta y exporta a 1200 × 675. Ajusta `--focus-x` o `--focus-y` entre `0` y `1` cuando el producto no esté centrado. Antes de publicar, evita encuadrar números de cuenta, QR u otra información ajena al producto.
 
 ## Despliegue
 

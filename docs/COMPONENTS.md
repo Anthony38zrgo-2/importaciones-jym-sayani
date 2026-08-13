@@ -20,6 +20,7 @@
 
 - `ProductVisual.vue`: muestra el WebP optimizado de cada producto y conserva una ilustración CSS como respaldo.
 - `productImages.js`: importa de forma estática los archivos de `src/assets/products` para que Vite los optimice.
+- `scripts/prepare-product-image.py`: genera el WebP 1200 × 675 de cada fotografía y permite conservar un punto de enfoque al recortar.
 - `theme.css`: contiene variantes de azul jean, naranja y blanco humo.
 - `components.css`: mantiene superficies planas y reserva el efecto aero para botones.
 

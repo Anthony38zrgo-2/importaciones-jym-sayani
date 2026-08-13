@@ -106,5 +106,77 @@
     "price": "Consulta colores y presentación",
     "badge": "",
     "visualType": "thread"
+  },
+  {
+    "id": "cierres-metalicos-confeccion",
+    "name": "Cierres metálicos para confección",
+    "category": "Cierres",
+    "description": "Cierres con cinta azul y acabado metálico para prendas y otros procesos de confección. Consulta medidas y colores disponibles.",
+    "price": "Venta por mayor y menor",
+    "badge": "",
+    "visualType": "zipper"
+  },
+  {
+    "id": "cierres-metalicos-rey",
+    "name": "Cierres metálicos REY",
+    "category": "Cierres",
+    "description": "Cierres REY con cinta blanca y acabado metálico. Consulta medidas, colores y presentación disponibles.",
+    "price": "Venta por mayor y menor",
+    "badge": "",
+    "visualType": "zipper"
+  },
+  {
+    "id": "hilo-piramide-30",
+    "name": "Hilo Pirámide N.º 30",
+    "category": "Hilos",
+    "description": "Hilo Pirámide 100% poliéster N.º 30. Consulta colores y presentación disponibles.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "hilo-blanco-confeccion",
+    "name": "Hilo blanco para confección",
+    "category": "Hilos",
+    "description": "Hilo blanco en cono para procesos de confección. Consulta tipo, presentación y disponibilidad.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "hilo-algodon-20",
+    "name": "Hilo de algodón N.º 20",
+    "category": "Hilos de algodón",
+    "description": "Hilo de algodón N.º 20 para confección. Consulta marcas, colores y presentación disponibles.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "etiquetas-tejidas-talla",
+    "name": "Etiquetas tejidas de talla",
+    "category": "Etiquetas y accesorios",
+    "description": "Etiquetas tejidas para identificar tallas en prendas. Consulta numeración, colores y presentación disponibles.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "elastico-plano-blanco",
+    "name": "Elástico plano blanco",
+    "category": "Elásticos",
+    "description": "Elástico plano blanco en rollo para procesos de confección. Consulta anchos y presentación disponibles.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
+  },
+  {
+    "id": "pitas-para-hangtag",
+    "name": "Pitas para hangtag",
+    "category": "Etiquetas y accesorios",
+    "description": "Pitas con sello para colocar hangtags y etiquetas colgantes en prendas. Consulta colores, medidas y presentación disponibles.",
+    "price": "Cotización por cantidad",
+    "badge": "",
+    "visualType": "thread"
   }
 ]

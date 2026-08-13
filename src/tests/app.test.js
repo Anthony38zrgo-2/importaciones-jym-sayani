@@ -1,6 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import App from "@/App.vue";
+import catalog from "@/data/catalog.json";
 import CatalogSection from "@/components/sections/CatalogSection.vue";
 import HeroSection from "@/components/sections/HeroSection.vue";
 import FloatingContact from "@/components/ui/FloatingContact.vue";
@@ -24,7 +25,7 @@ describe("Importaciones J&M Sayani", () => {
     const wrapper = mount(CatalogSection, {
       global: { stubs: { Teleport: true } },
     });
-    expect(wrapper.findAll(".product-visual img")).toHaveLength(12);
+    expect(wrapper.findAll(".product-visual img")).toHaveLength(catalog.length);
     await wrapper.find(".card-order").trigger("click");
     expect(wrapper.findComponent(OrderModal).exists()).toBe(true);
   });
